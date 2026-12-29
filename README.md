@@ -1,5 +1,7 @@
 # 數獨（Python + Tkinter／網頁版）
 
+**直接玩：<https://cincinfish.github.io/sudoku-game/>**
+
 有兩種玩法：桌面版（Tkinter 視窗）和網頁版（瀏覽器直接玩，部署在 GitHub Pages）。兩者共用同一份遊戲核心 `sudoku/engine/`，同一個題目編號在兩邊是同一題。
 
 桌面版不用另外安裝任何套件。需要 Python 3.10 以上，以及 Tk 8.6 或 9.0（大多數 Python 安裝都有附）。
@@ -47,7 +49,7 @@ python3 -m http.server -d dist 8000       # 再開 http://localhost:8000
 
 ### 部署到 GitHub Pages
 
-`.github/workflows/pages.yml` 會在每次 push 到 `main` 時跑單元測試、執行 `scripts/build_web.py`，再把 `dist/` 發佈到 GitHub Pages。第一次要在 repo 的 Settings → Pages 把 Source 設成「GitHub Actions」。免費帳號只有 public repo 能開 GitHub Pages。
+`.github/workflows/pages.yml` 會在每次 push 到 `main` 時跑單元測試、執行 `scripts/build_web.py`，再把 `dist/` 發佈到 GitHub Pages。這個 repo 已在 2026-12-30 啟用；fork 到自己的帳號時，第一次要在 repo 的 Settings → Pages 把 Source 設成「GitHub Actions」。免費帳號只有 public repo 能開 GitHub Pages。
 
 ## 操作
 
