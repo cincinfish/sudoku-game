@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="數獨網頁版：三種難度、筆記、提示、題目編號，每一題都只有一組解。">
+  <title>數獨</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d5fd1'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E9%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main id="menu" class="screen">
+    <h1>數獨</h1>
+    <p class="muted">選一個難度開始新遊戲</p>
+    <div id="difficulties" class="difficulties"></div>
+    <button id="continue" class="btn primary continue" type="button" hidden></button>
+    <form id="id-form" class="id-row" autocomplete="off">
+      <label for="id-input">用題目編號開始</label>
+      <input id="id-input" type="text" inputmode="text" placeholder="例如 N-2024" maxlength="20" spellcheck="false">
+      <button class="btn" type="submit">開始</button>
+    </form>
+    <p id="id-error" class="error" role="alert"></p>
+    <p id="status" class="muted status" aria-live="polite">載入遊戲核心中…（第一次開啟約需數秒）</p>
+    <table id="records" class="records">
+      <thead><tr><th>紀錄</th><th>最佳時間</th><th>過關／完成</th><th>勝率</th><th>累計遊玩</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="muted small footnote">紀錄和存檔只存在這台裝置的瀏覽器裡。</p>
+  </main>
+
+  <main id="play" class="screen" hidden>
+    <header class="topbar">
+      <div id="info" class="info muted"></div>
+      <div class="timer-wrap"><span id="timer" class="timer">00:00</span><span id="penalty" class="penalty"></span></div>
+      <div class="lives" aria-label="剩餘命數"><span id="hearts" class="hearts"></span><span id="lives-text" class="muted small"></span></div>
+    </header>
+    <div class="body">
+      <div id="board" class="board" role="grid" aria-label="數獨盤面"></div>
+      <aside class="side">
+        <div class="mode" role="group" aria-label="輸入模式">
+          <button id="mode-fill" class="btn" type="button">填數字</button>
+          <button id="mode-note" class="btn" type="button">筆記</button>
+        </div>
+        <p class="muted small hint-text desktop-only">N 或空白鍵切換模式</p>
+        <div id="pad" class="pad"></div>
+        <p class="muted small hint-text">右上小字＝這個數字還剩幾個</p>
+        <div class="actions">
+          <button id="clear" class="btn" type="button">清除筆記</button>
+          <button id="hint" class="btn" type="button">提示 +30秒</button>
+          <button id="pause" class="btn" type="button">暫停</button>
+          <button id="new" class="btn" type="button">新遊戲</button>
+        </div>
+        <p class="muted small keys desktop-only">方向鍵移動　1–9 填入<br>Backspace 清除筆記　P 暫停</p>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="dialog" class="dialog">
+    <form method="dialog">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-message"></p>
+      <p id="dialog-detail" class="muted"></p>
+      <table id="dialog-rows" class="dialog-rows"></table>
+      <div id="dialog-buttons" class="dialog-buttons"></div>
+    </form>
+  </dialog>
+
+  <noscript><p class="error">這個遊戲需要開啟 JavaScript。</p></noscript>
+</body>
+</html>
